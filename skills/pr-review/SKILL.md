@@ -56,7 +56,9 @@ Formatting, whitespace, or import order a linter catches; minor naming or style 
 - **Self-check before delivering.** A finding whose failure you cannot name is not `issue:`; a finding with no proof in the code is deleted; a suspicion you could not confirm is `discuss:` only when approval turns on it.
 - **Do not flood superficial changes with comments** — leave `nit:` only when genuinely useful.
 - **Read the change description, linked issues, and tests first;** do not assume unverified intent.
-- **Do not expand scope unnecessarily:** flag pre-existing problems outside the diff only when this change introduces, worsens, or directly relates to them.
+- **Establish causality before classifying.** A blocking finding identifies the before/after behavior, the failure condition, the harm, and how this change introduces or materially worsens it. Unchanged code can prove a regression caused by the diff; being outside a changed file does not by itself exclude a finding.
+- **Reusing an existing defect is not by itself material worsening.** An additional route through the same shared behavior, with the same authorization boundary, recipients, information sensitivity, and failure impact, does not justify `issue:` or `discuss:` merely because the route is new. A concrete increase in exposed recipients, access privileges, sensitive information, data at risk, or failure impact can justify a finding even when the shared implementation is unchanged. Verify an author's scope rebuttal against the baseline and current source; neither “existing code” nor “new endpoint” settles it alone.
+- **Keep unrelated existing problems in a separate follow-up.** Exclude them from the current change's findings and blocking-prefix set. Return their evidence, harm, urgency, and a follow-up ticket recommendation separately, including serious security problems; do not downgrade them to `nit:` or imply they were fixed. The caller owns recording and follow-up actions.
 
 ## Comment Classification
 

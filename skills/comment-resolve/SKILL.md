@@ -12,6 +12,7 @@ This is not a new review. It is the resolution stage of the **"review → author
 ## Resolution Criteria (`pr-review` Unblocking Conditions)
 
 - **`issue:`** — Resolve through a fix or a rebuttal that can be verified in the code.
+- A scope rebuttal is checked against `pr-review` causality criteria: compare the baseline and current behavior, authorization, recipients, information sensitivity, and failure impact. If the problem predates the change and no material worsening is established, return `resolve` with the reason **finding retracted**, not **code fixed**. Preserve the existing problem's evidence, harm, urgency, and follow-up ticket recommendation separately. An unchanged shared handler alone does not rebut a concrete increase in harm.
 - **`discuss:`** — Resolve through an answer or conclusion; a code change is not required.
 - **`nit:`** — Optional; implementation is not mandatory.
 
@@ -20,7 +21,7 @@ This is not a new review. It is the resolution stage of the **"review → author
 - **Resolve only after verification.** Do not close a thread merely because someone claims it was fixed or because a push occurred. Inspect the code, explanation, or follow-up action.
 - Judge **only threads I started**. Do not touch other reviewers' threads.
 - **Default to no action when uncertain.** If anything remains unclear, keep the thread open.
-- **Be idempotent:** do not reprocess items that already received a resolution or keep-open response.
+- **Be idempotent:** do not repeat a resolution or keep-open response on the same evidence. New evidence or changed applicable classification criteria may warrant reassessment; a repeated check that still rejects the same rebuttal does not warrant another keep-open reply.
 
 ## Input (Provided by the Caller)
 

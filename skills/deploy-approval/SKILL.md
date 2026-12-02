@@ -13,10 +13,10 @@ The deployment gate considers **blocking problems only**: concerns at the **`iss
 
 ## Core Principles (Safety-Critical)
 
-- **Hold when confidence is low.** An incorrect deployment approval is much worse than a delay.
+- **Tie a hold to a concrete risk or missing essential evidence.** Evaluate the failure's preconditions, the requester's evidence, and the remaining harm for the proposed deployment sequence. A hypothetical invocation being possible is not sufficient to hold. When concrete caller analysis, operational observations, and version dependencies address those preconditions and the residual risk is small, approve unless contrary evidence or another blocking issue remains. Distinguish requester-reported observations from facts you checked yourself. Do not require proof of impossibility or turn an observed time window or zero-call count into a fixed approval threshold.
 - **Approve only after review.** Do not approve merely because a request exists.
 - **If the target changes cannot be identified, do not approve; hold for manual verification.**
-- **Be idempotent:** do not reprocess a request that already has an approval signal or a recorded hold reason.
+- **Be idempotent:** do not repeat an approval or the same hold response without new grounds. New evidence or a revised deployment sequence reopens the recorded hold reason for assessment even without a new commit.
 
 ## Input (Provided by the Caller)
 
@@ -27,7 +27,8 @@ The deployment gate considers **blocking problems only**: concerns at the **`iss
 
 1. **Identify the target changes.** If they cannot be identified, **hold** with the reason "target not identified; manual verification required."
 2. Review for **`issue:`-level problems** using `pr-review` criteria:
-   - Any found → **hold** and summarize the issues.
+   - Reassess prior issue labels against the current evidence and `pr-review` scope criteria. A verified scope rebuttal can withdraw the deployment blocker without a code fix, even if the review thread is still open. Keep the remaining existing problem as a separate follow-up; do not mark it fixed or change the thread yourself.
+   - Any valid issue remains → **hold** and identify its concrete harm and preconditions. When essential evidence cannot be checked, name what is missing and why it prevents the decision.
    - None found → **approve**; the caller records the approval signal.
 3. **Check the quorum** using the count supplied by the caller. When approvals ≥ threshold, **recommend advancing workflow state**. Otherwise do not advance and wait for the next approver.
    - If the item is already at or beyond the target state, skip advancement for idempotency. If a direct transition to the target state is unavailable, hold advancement for manual verification.
